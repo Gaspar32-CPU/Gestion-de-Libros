@@ -9,7 +9,7 @@ export const TIPOS_MENSAJE = [
     tipo: 'recordatorio_vencimiento',
     titulo: 'Recordatorio de vencimiento',
     mensajePorDefecto:
-      'Hola {lector}, te recordamos que "{libro}" vence el {fecha_vencimiento}.',
+      'Hola {lector}, te recordamos que "{libro}" vence el {fecha_vencimiento} (faltan {plazo}). Devolvelo en {lugar_devolucion}.',
   },
   {
     tipo: 'vencido',
@@ -30,6 +30,7 @@ export const VARIABLES_MENSAJE = [
   { clave: '{lector}', etiqueta: 'Lector' },
   { clave: '{libro}', etiqueta: 'Libro' },
   { clave: '{fecha_vencimiento}', etiqueta: 'Vencimiento' },
+  { clave: '{plazo}', etiqueta: 'Plazo (días hábiles)' },
   { clave: '{lugar_retiro}', etiqueta: 'Lugar de retiro' },
   { clave: '{lugar_devolucion}', etiqueta: 'Lugar de devolución' },
 ]
