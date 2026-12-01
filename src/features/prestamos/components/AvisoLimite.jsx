@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useEffectEvent } from 'react'
 import { Link } from 'react-router-dom'
 
 // Segundos que queda visible el aviso antes de ocultarse solo.
@@ -7,10 +7,16 @@ const SEGUNDOS_VISIBLE = 8
 // Notificación in-app que llega en la respuesta del préstamo cuando el
 // lector alcanza el límite de libros. Enlaza al libro que lo hizo llegar.
 export default function AvisoLimite({ notificacion, limite, onCerrar }) {
+  // onCerrar llega como función nueva en cada render del padre: si fuera una
+  // dependencia del efecto, el temporizador se reiniciaría y el aviso podría
+  // no cerrarse nunca. Con useEffectEvent el temporizador se arma una sola
+  // vez y igual llama a la última versión de onCerrar.
+  const cerrar = useEffectEvent(onCerrar)
+
   useEffect(() => {
-    const timer = setTimeout(onCerrar, SEGUNDOS_VISIBLE * 1000)
+    const timer = setTimeout(cerrar, SEGUNDOS_VISIBLE * 1000)
     return () => clearTimeout(timer)
-  }, [onCerrar])
+  }, [])
 
   return (
     <div
