@@ -18,6 +18,12 @@ export const TIPOS_MENSAJE = [
       'Hola {lector}, el préstamo de "{libro}" venció el {fecha_vencimiento}. Devolvelo en {lugar_devolucion}.',
   },
   {
+    tipo: 'limite_libros',
+    titulo: 'Límite de libros alcanzado',
+    mensajePorDefecto:
+      'Hola {lector}, llegaste al límite de {limite} libros pedidos. Devolvé alguno para pedir otro.',
+  },
+  {
     tipo: 'devolucion',
     titulo: 'Devolución registrada',
     mensajePorDefecto:
@@ -29,6 +35,7 @@ export const TIPOS_MENSAJE = [
 export const VARIABLES_MENSAJE = [
   { clave: '{lector}', etiqueta: 'Lector' },
   { clave: '{libro}', etiqueta: 'Libro' },
+  { clave: '{limite}', etiqueta: 'Límite de libros' },
   { clave: '{fecha_vencimiento}', etiqueta: 'Vencimiento' },
   { clave: '{lugar_retiro}', etiqueta: 'Lugar de retiro' },
   { clave: '{lugar_devolucion}', etiqueta: 'Lugar de devolución' },
