@@ -6,6 +6,7 @@ import ColoresPicker from '../components/ColoresPicker'
 import ReglasPrestamos from './ReglasPrestamos'
 import WeeklySchedule from '../components/WeeklySchedule'
 import PlantillaNotificacion from '../components/PlantillaNotificacion'
+import ToggleComponent from '../components/ToggleComponente'
 import { TIPOS_MENSAJE } from '../data/mensajes'
 import { horarioInvalido, nombreDia } from '../data/horarios'
 import {
@@ -227,6 +228,24 @@ export function Configuracion() {
                 Se muestra al lector al confirmar el préstamo ambos lugares.
               </p>
             </div>
+          </div>
+        </div>
+        <div className="flex items-center gap-4 bg-white rounded-lg shadow p-4 mb-6 border border-gray-300">
+          <ToggleComponent
+            checked={configuracion.enviarRecomendaciones}
+            onChange={() =>
+              cambiar(
+                'enviarRecomendaciones',
+                !configuracion.enviarRecomendaciones,
+              )
+            }
+          />
+          <div>
+            <p className="font-bold text-ink">Recomendaciones</p>
+            <p className="mt-1 text-sm text-gray-500">
+              Cada 30 días los lectores reciben una recomendación por mail del
+              libro mejor puntuado de tu biblioteca.
+            </p>
           </div>
         </div>
         <div className="flex flex-col gap-5 bg-white rounded-lg shadow p-4 mb-6 border border-gray-300">
