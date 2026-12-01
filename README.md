@@ -38,9 +38,11 @@ npm install
 npm run dev              # http://localhost:5173
 ```
 
-Con el seed del backend podés entrar con `lector@anima.edu.uy` y la
-contraseña `password123` (es un lector; el README del backend explica cómo
-convertirlo en admin para ver las pantallas de administración).
+Con el seed del backend podés entrar con estos usuarios (contraseña
+`password123`):
+
+- `admin@anima.edu.uy`: administrador de la organización.
+- `lector@anima.edu.uy`: lector.
 
 ## Scripts
 
