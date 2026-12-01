@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useAuth } from '../../../context/useAuth'
 import Select from '../../../components/Select'
 import { normalizarTexto } from '../../../utils/normalizarTexto'
+import ContadorLimite from './ContadorLimite'
 
 const MESES = [
   'ene',
@@ -44,6 +45,8 @@ function obtenerEstiloEstado(estado) {
   }
 }
 
+const ESTADOS_QUE_CUENTAN = ['PENDIENTE_RETIRO', 'ACTIVO', 'ATRASADO']
+
 const ETIQUETAS_ESTADO = {
   ACTIVO: 'Activo',
   CANCELADO: 'Cancelado',
@@ -72,6 +75,7 @@ export default function PrestamosPanel({
   onExtender,
 }) {
   const [prestamos, setPrestamos] = useState([])
+  const [limite, setLimite] = useState(null)
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
   const [filtroEstado, setFiltroEstado] = useState('TODOS')
@@ -81,7 +85,10 @@ export default function PrestamosPanel({
 
   useEffect(() => {
     cargarPrestamos()
-      .then(setPrestamos)
+      .then((respuesta) => {
+        setPrestamos(respuesta.prestamos)
+        setLimite(respuesta.limite)
+      })
       .catch((err) => {
         console.error('Error al traer los préstamos', err)
         setError('No pudimos traer los préstamos. Intentá de nuevo más tarde.')
@@ -96,6 +103,13 @@ export default function PrestamosPanel({
         : prestamos.filter((p) => p.estado === valor).length
     return acc
   }, {})
+
+  // Se cuenta sobre la lista en pantalla (no sobre lo que trajo el back) para
+  // que el contador baje apenas el lector cancela un préstamo. Un libro
+  // pendiente de retiro cuenta como activo.
+  const librosPedidos = prestamos.filter((p) =>
+    ESTADOS_QUE_CUENTAN.includes(p.estado),
+  ).length
 
   const terminoBusqueda = normalizarTexto(busqueda.trim())
 
@@ -193,7 +207,7 @@ export default function PrestamosPanel({
         <p className="text-sm text-[#1fa48a] font-medium mt-1">{subtitulo}</p>
       </div>
 
-      <div className="mb-6">
+      <div className="mb-6 flex items-center justify-between gap-4">
         <Select
           aria-label="Estado"
           value={filtroEstado}
@@ -206,6 +220,11 @@ export default function PrestamosPanel({
             </option>
           ))}
         </Select>
+
+        {/* El límite es de libros pedidos por lector: el admin no pide libros. */}
+        {!noEsLector && limite && (
+          <ContadorLimite activos={librosPedidos} maximo={limite.maximo} />
+        )}
       </div>
 
       {error && <p className="mb-4 text-sm text-rose-600">{error}</p>}
