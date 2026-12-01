@@ -9,8 +9,10 @@ export function normalizarLibro(libro) {
     titulo: libro.titulo,
     autor: libro.autor,
     generos: libro.generos ?? [],
-    editorial: libro.editorial,
-    isbn: libro.isbn,
+    // Opcionales en el alta (importar Excel): sin valor llegan null y la ficha
+    // del libro hace .length sobre ellos.
+    editorial: libro.editorial || '',
+    isbn: libro.isbn || '',
     // Se saca el año del string en vez de usar Date().getFullYear(): fecha_pub
     // llega como "YYYY-MM-DD" y Date lo interpreta como medianoche UTC, así que
     // en husos horarios negativos (Uruguay/Argentina) getFullYear() devolvía el
