@@ -21,6 +21,7 @@ function normalizarConfiguracion(config) {
     congelarUsuarios: Boolean(config.congelarUsuarios),
     diasAtrasoCongelamiento: config.diasAtrasoCongelamiento ?? null,
     mensajesPersonalizados: completarMensajes(config.mensajesPersonalizados),
+    enviarRecomendaciones: config.enviarRecomendaciones ?? true,
   }
 }
 
