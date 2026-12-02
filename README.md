@@ -42,7 +42,7 @@ Con el seed del backend podés entrar con estos usuarios (contraseña
 `password123`):
 
 - `admin@anima.edu.uy`: administrador de la organización.
-- `mauro.aires@anima.edu.uy`: lector.
+- `lector@anima.edu.uy`: lector.
 
 ## Scripts
 
